@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — WAN-MATE Chrome Extension</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F5F5F4;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: rgba(28, 25, 23, 0.09);
+      --accent: #B45309;
+      --accent-bg: #FFFBEB;
+      --accent-border: #FDE68A;
+      --shadow: 0 1px 2px rgba(24,20,16,0.04), 0 12px 32px -8px rgba(24,20,16,0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F0E0D;
+        --surface: #181614;
+        --surface-subtle: #23201D;
+        --ink: #FAF9F6;
+        --muted: #A8A29E;
+        --border: rgba(255, 255, 255, 0.10);
+        --accent: #FBBF24;
+        --accent-bg: rgba(251, 191, 36, 0.10);
+        --accent-border: rgba(251, 191, 36, 0.28);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-in {
+      max-width: 840px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: "DotGothic16", monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: #1C1917; color: #FDE68A;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--ink); }
+    .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    main { max-width: 840px; margin: 36px auto 64px; padding: 0 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px 44px; box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    .meta { margin: 0 0 28px; font-size: 13px; color: var(--muted); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+    .pillar {
+      padding: 16px; border-radius: 14px; background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .p-ico { color: var(--accent); margin-bottom: 8px; display: block; }
+    .p-t { font-size: 13.5px; font-weight: 800; margin: 0 0 4px; }
+    .p-d { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+    section { display: none; }
+    section.active { display: block; }
+    .summary {
+      background: var(--accent-bg); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 16px 20px; margin: 0 0 24px; font-size: 14.5px;
+    }
+    h2 {
+      font-size: 16.5px; font-weight: 800; margin: 26px 0 8px;
+      letter-spacing: -0.01em; color: var(--ink);
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    p, li { font-size: 14.5px; color: var(--muted); }
+    strong { color: var(--ink); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      padding: 2px 6px; border-radius: 6px; background: var(--surface-subtle); color: var(--ink);
+    }
+    footer {
+      text-align: center; margin-top: 24px; font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 680px) {
+      .card { padding: 28px 22px; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petCanvas" width="32" height="32" aria-hidden="true" style="display:none;"></canvas>
+  <header>
+    <div class="hdr-in">
+      <div class="brand">
+        <span class="brand-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        WAN-MATE
+      </div>
+      <div class="tabs" role="tablist" aria-label="Language">
+        <button class="tab active" data-lang="ja" onclick="showLang('ja')">日本語</button>
+        <button class="tab" data-lang="en" onclick="showLang('en')">English</button>
+        <button class="tab" data-lang="zh-CN" onclick="showLang('zh-CN')">简体中文</button>
+        <button class="tab" data-lang="zh-TW" onclick="showLang('zh-TW')">繁體中文</button>
+        <button class="tab" data-lang="ko" onclick="showLang('ko')">한국어</button>
+        <button class="tab" data-lang="es" onclick="showLang('es')">Español</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="eyebrow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        PRIVACY &amp; TRANSPARENCY
+      </div>
+      <h1 id="docTitle">WAN-MATE プライバシーポリシー</h1>
+      <p class="meta">Effective Date: 2026-12-20 · WAN-MATE Chrome Extension (Manifest V3)</p>
+
+      <!-- JA -->
+      <section id="lang-ja" class="active">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">データ収集ゼロ</div><p class="p-d">個人情報・閲覧履歴・入力内容は一切取得しません。</p></div>
+          <div class="pillar"><div class="p-t">100% ローカル完結</div><p class="p-d">設定はお使いのブラウザ内のみに保存されます。</p></div>
+          <div class="pillar"><div class="p-t">外部送信・広告なし</div><p class="p-d">トラッキングSDK・解析通信は一切含みません。</p></div>
+        </div>
+        <div class="summary"><strong>要約：</strong>WAN-MATE はユーザーの個人情報・閲覧履歴・ページ内容・入力データを<strong>一切収集・送信・販売しません</strong>。</div>
+        <h2>1. 収集する情報</h2>
+        <p>本拡張機能は、個人識別情報（氏名、メールアドレス、IPアドレス等）、閲覧履歴、Webページ上のテキストやフォーム内容を一切収集しません。</p>
+        <h2>2. ブラウザ内ローカル保存（chrome.storage.local）</h2>
+        <p>ペットの種類、毛色、表示サイズ、言語設定、集中タイマー等のユーザー設定を保持するためにのみ <code>chrome.storage.local</code> を使用します。データは端末内に留まり、外部サーバーへ送信されません。</p>
+        <h2>3. 権限の使用目的</h2>
+        <ul>
+          <li><strong>storage</strong>：ペットや言語、タイマーなどの設定をローカル保存するため。</li>
+          <li><strong>コンテンツスクリプト（全URL）</strong>：透明なペットを画面上へ描画し、表示中要素の座標（<code>getBoundingClientRect</code>）をローカルで読み取ってペットが要素上を歩いたり飛び乗ったりできるようにするため。テキストや個人データの読み取り・外部送信は一切行いません。</li>
+        </ul>
+        <h2>4. 第三者共有・リモートコード</h2>
+        <p>外部サーバーからのコード読み込み、広告、アナリティクスは一切ありません。第三者へのデータ共有・販売も行いません。</p>
+        <h2>5. お問い合わせ</h2>
+        <p>本ポリシーに関するご質問は、Chrome ウェブストアの本拡張機能ページ内「サポート」欄よりご連絡ください。</p>
+      </section>
+
+      <!-- EN -->
+      <section id="lang-en">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">Zero Data Collected</div><p class="p-d">No personal info, browsing history, or page text is ever collected.</p></div>
+          <div class="pillar"><div class="p-t">100% Local Storage</div><p class="p-d">Preferences stay strictly inside your browser on your device.</p></div>
+          <div class="pillar"><div class="p-t">No Ads or Tracking</div><p class="p-d">Zero analytics, zero telemetry, and zero remote code execution.</p></div>
+        </div>
+        <div class="summary"><strong>Summary:</strong> WAN-MATE does <strong>not</strong> collect, transmit, store remotely, or sell any personal data, browsing history, or webpage content.</div>
+        <h2>1. Information We Collect</h2>
+        <p>WAN-MATE collects no personally identifiable information, no browsing history, no webpage text, and no usage telemetry.</p>
+        <h2>2. Local Storage (chrome.storage.local)</h2>
+        <p><code>chrome.storage.local</code> is used exclusively to persist your local settings (species, coat color, display size, UI language, focus timer, and toggles) on your own browser. This data never leaves your device.</p>
+        <h2>3. Permissions Explained</h2>
+        <ul>
+          <li><strong>storage</strong>: Saves your local pet and language preferences across sessions.</li>
+          <li><strong>Content Scripts (All URLs)</strong>: Renders the transparent click-through pet overlay and inspects only local bounding rectangles (<code>getBoundingClientRect</code>) of visible elements so the pet can stand on and jump onto page cards. Webpage content is never read or transmitted.</li>
+        </ul>
+        <h2>4. Third-Party Sharing &amp; Remote Code</h2>
+        <p>WAN-MATE includes zero third-party analytics, ads, or remotely hosted code, and never sells or transfers user data.</p>
+        <h2>5. Contact</h2>
+        <p>For questions about this Privacy Policy, please contact us via the Support tab on the WAN-MATE Chrome Web Store listing.</p>
+      </section>
+
+      <!-- zh-CN -->
+      <section id="lang-zh-CN">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">零数据收集</div><p class="p-d">不收集任何个人信息、浏览记录或网页文本。</p></div>
+          <div class="pillar"><div class="p-t">100% 本地运行</div><p class="p-d">所有偏好设置仅保存于您的本地浏览器中。</p></div>
+          <div class="pillar"><div class="p-t">无追踪无广告</div><p class="p-d">不含任何统计代码、广告 SDK 或远程代码。</p></div>
+        </div>
+        <div class="summary"><strong>摘要：</strong>WAN-MATE <strong>不会</strong>收集、上传、保存或出售任何个人数据、浏览历史或网页内容。</div>
+        <h2>1. 信息收集</h2>
+        <p>本扩展程序不收集任何个人身份信息、浏览历史、网页文本、表单输入或使用统计数据。</p>
+        <h2>2. 本地存储（chrome.storage.local）</h2>
+        <p>仅使用 <code>chrome.storage.local</code> 在本地设备保存宠物种类、花色、大小、界面语言与专注计时器等偏好，绝不上传至任何服务器。</p>
+        <h2>3. 权限说明</h2>
+        <ul>
+          <li><strong>storage</strong>：用于在本地保存您的宠物与语言偏好。</li>
+          <li><strong>网页内容脚本（所有网址）</strong>：仅用于渲染透明宠物图层，并在本地读取可见元素的坐标范围（<code>getBoundingClientRect</code>）以实现在网页卡片上行走与跳跃，绝不读取或传输任何网页内容。</li>
+        </ul>
+        <h2>4. 第三方共享与远程代码</h2>
+        <p>不包含任何广告、第三方统计或远程执行代码，也绝不向任何第三方共享或出售数据。</p>
+        <h2>5. 联系方式</h2>
+        <p>如有疑问，请通过 Chrome 应用商店本扩展页面的「支持」栏目与我们联系。</p>
+      </section>
+
+      <!-- zh-TW -->
+      <section id="lang-zh-TW">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">零資料收集</div><p class="p-d">不收集任何個人資訊、瀏覽紀錄或網頁內容。</p></div>
+          <div class="pillar"><div class="p-t">100% 本機運行</div><p class="p-d">所有偏好設定僅儲存在您的本機瀏覽器中。</p></div>
+          <div class="pillar"><div class="p-t">無追蹤無廣告</div><p class="p-d">不含任何統計分析、廣告或遠端執行程式碼。</p></div>
+        </div>
+        <div class="summary"><strong>摘要：</strong>WAN-MATE <strong>不會</strong>收集、傳輸、儲存或出售任何個人資料、瀏覽紀錄或網頁文字。</div>
+        <h2>1. 資訊收集</h2>
+        <p>本擴充功能不收集任何可識別個人身分的資訊、瀏覽紀錄、網頁內容或使用數據。</p>
+        <h2>2. 本機儲存（chrome.storage.local）</h2>
+        <p>僅使用 <code>chrome.storage.local</code> 於本機保存寵物種類、花色、大小、介面語言與專注計時器等設定，資料絕不會離開您的裝置。</p>
+        <h2>3. 權限說明</h2>
+        <ul>
+          <li><strong>storage</strong>：用於在本機保存您的寵物與語言設定。</li>
+          <li><strong>內容腳本（所有網址）</strong>：僅用於呈現透明寵物圖層，並在本機讀取可見元素的座標範圍（<code>getBoundingClientRect</code>）以實現於網頁元素上行走跳躍，絕不讀取或外傳網頁文字。</li>
+        </ul>
+        <h2>4. 第三方共享與遠端程式碼</h2>
+        <p>不含任何第三方追蹤、廣告或遠端程式碼，絕不向第三方出售或提供任何資料。</p>
+        <h2>5. 聯絡方式</h2>
+        <p>如有任何問題，請透過 Chrome 線上應用程式商店本擴充頁面的「支援」分頁聯繫我們。</p>
+      </section>
+
+      <!-- ko -->
+      <section id="lang-ko">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">개인정보 수집 제로</div><p class="p-d">개인정보・방문 기록・웹페이지 텍스트를 일절 수집하지 않습니다.</p></div>
+          <div class="pillar"><div class="p-t">100% 로컬 저장</div><p class="p-d">모든 설정은 사용자의 브라우저 내부에만 저장됩니다.</p></div>
+          <div class="pillar"><div class="p-t">추적・광고 없음</div><p class="p-d">분석 도구, 광고, 원격 코드 실행을 전혀 포함하지 않습니다.</p></div>
+        </div>
+        <div class="summary"><strong>요약:</strong> WAN-MATE는 사용자의 개인정보, 방문 기록, 페이지 내용을 <strong>수집・전송・판매하지 않습니다</strong>.</div>
+        <h2>1. 수집하는 정보</h2>
+        <p>본 확장 프로그램은 개인 식별 정보, 브라우저 방문 기록, 웹페이지 텍스트 또는 입력 데이터를 전혀 수집하지 않습니다.</p>
+        <h2>2. 로컬 저장소 (chrome.storage.local)</h2>
+        <p><code>chrome.storage.local</code>은 펫 종류, 털색, 크기, 언어, 집중 타이머 등의 사용자 설정을 기기 내부에 저장하는 용도로만 사용되며 외부 서버로 전송되지 않습니다.</p>
+        <h2>3. 권한 사용 목적</h2>
+        <ul>
+          <li><strong>storage</strong>: 사용자의 펫 및 언어 설정을 로컬에 유지하기 위해 사용합니다.</li>
+          <li><strong>콘텐츠 스크립트(모든 URL)</strong>: 웹페이지 위에 투명한 펫 오버레이를 표시하고, 보이는 요소의 좌표(<code>getBoundingClientRect</code>)만 로컬에서 읽어 펫이 요소 위를 걷고 점프하도록 하기 위해 사용합니다. 페이지 내용이나 개인 데이터를 읽거나 외부로 전송하지 않습니다.</li>
+        </ul>
+        <h2>4. 제3자 제공 및 원격 코드</h2>
+        <p>제3자 분석, 광고, 원격 호스팅 코드는 일절 포함되지 않으며 사용자 데이터를 제3자에게 판매하거나 공유하지 않습니다.</p>
+        <h2>5. 문의처</h2>
+        <p>본 방침에 관한 문의는 Chrome 웹 스토어 본 확장 프로그램 페이지의 「지원」 탭을 통해 연락해 주세요.</p>
+      </section>
+
+      <!-- es -->
+      <section id="lang-es">
+        <div class="pillars">
+          <div class="pillar"><div class="p-t">Cero Datos Recopilados</div><p class="p-d">No recopilamos datos personales, historial ni texto de páginas.</p></div>
+          <div class="pillar"><div class="p-t">100% Local</div><p class="p-d">Todas las preferencias permanecen únicamente en tu navegador.</p></div>
+          <div class="pillar"><div class="p-t">Sin Anuncios ni Rastreo</div><p class="p-d">Sin analítica externa, sin telemetría y sin código remoto.</p></div>
+        </div>
+        <div class="summary"><strong>Resumen:</strong> WAN-MATE <strong>no</strong> recopila, transmite, almacena externamente ni vende datos personales, historial de navegación ni contenido web.</div>
+        <h2>1. Información que recopilamos</h2>
+        <p>WAN-MATE no recopila ninguna información personal identificable, historial de navegación, texto de sitios web ni telemetría.</p>
+        <h2>2. Almacenamiento local (chrome.storage.local)</h2>
+        <p>Usamos <code>chrome.storage.local</code> exclusivamente para guardar tus preferencias locales (especie, color, tamaño, idioma, temporizador de enfoque e interruptores) en tu propio dispositivo.</p>
+        <h2>3. Explicación de permisos</h2>
+        <ul>
+          <li><strong>storage</strong>: Guarda tus preferencias locales de mascota e idioma entre sesiones.</li>
+          <li><strong>Scripts de contenido (todas las URL)</strong>: Muestra la capa transparente de la mascota y lee únicamente los rectángulos locales (<code>getBoundingClientRect</code>) de elementos visibles para que pueda caminar y saltar sobre tarjetas web. Nunca extrae ni envía texto ni datos personales.</li>
+        </ul>
+        <h2>4. Terceros y código remoto</h2>
+        <p>No incluye rastreadores, anuncios ni código alojado de forma remota, y nunca vende ni comparte datos con terceros.</p>
+        <h2>5. Contacto</h2>
+        <p>Si tienes preguntas sobre esta Política de Privacidad, contáctanos a través de la pestaña de Soporte en la ficha de WAN-MATE en Chrome Web Store.</p>
+      </section>
+    </div>
+    <footer>© 2026 WAN-MATE · Built for Privacy-First Local Companionship</footer>
+  </main>
+
+  <script>
+    const TITLES = {
+      ja: 'WAN-MATE プライバシーポリシー',
+      en: 'WAN-MATE Privacy Policy',
+      'zh-CN': 'WAN-MATE 隐私政策',
+      'zh-TW': 'WAN-MATE 隱私權政策',
+      ko: 'WAN-MATE 개인정보처리방침',
+      es: 'Política de Privacidad de WAN-MATE',
+    };
+    function showLang(code) {
+      if (typeof document === 'undefined' || !document.querySelectorAll) return;
+      if (!TITLES[code]) code = 'ja';
+      if (document.documentElement) document.documentElement.lang = code;
+      const dt = document.getElementById('docTitle');
+      if (dt) dt.textContent = TITLES[code];
+      document.querySelectorAll('section').forEach((s) => { if (s && s.classList) s.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach((b) => { if (b && b.classList) b.classList.toggle('active', b.dataset && b.dataset.lang === code); });
+      const sec = document.getElementById('lang-' + code);
+      if (sec && sec.classList) sec.classList.add('active');
+    }
+    (function init() {
+      let p = null;
+      if (typeof URLSearchParams !== 'undefined' && typeof location !== 'undefined') {
+        p = new URLSearchParams(location.search || '').get('lang');
+      }
+      if (p && TITLES[p]) return showLang(p);
+      const nav = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'ja').toLowerCase();
+      if (nav.startsWith('ja')) showLang('ja');
+      else if (nav === 'zh-tw' || nav === 'zh-hk' || nav.includes('hant')) showLang('zh-TW');
+      else if (nav.startsWith('zh')) showLang('zh-CN');
+      else if (nav.startsWith('ko')) showLang('ko');
+      else if (nav.startsWith('es')) showLang('es');
+      else showLang('en');
+    })();
+  </script>
+</body>
+</html>
